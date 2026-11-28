@@ -98,74 +98,68 @@ for (const { name } of cases) {
 
 describe('namespace re-exports keep every meaning of a merged member', () => {
   for (const name of memberCases) {
-    test(
-      name,
-      async () => {
-        const dir = path.join(root, name)
+    test(name, async () => {
+      const dir = path.join(root, name)
 
-        expect(diagnostics(path.join(dir, 'consumer.ts'))).toEqual([])
+      expect(diagnostics(path.join(dir, 'consumer.ts'))).toEqual([])
 
-        const { output } = await build({
-          input: ['entry.ts'],
-          cwd: dir,
-          plugins: [dts({ dtsOnly: true, cwd: dir })],
-          write: false,
-        })
+      const { output } = await build({
+        input: ['entry.ts'],
+        cwd: dir,
+        plugins: [dts({ dtsOnly: true, cwd: dir })],
+        write: false,
+      })
 
-        expect(bundleOf(output)).toMatchSnapshot()
+      expect(bundleOf(output)).toMatchSnapshot()
 
-        const workdir = await createWorkdir()
-        await writeBundle(workdir, output)
-        await copyFile(
-          path.join(dir, 'consumer.ts'),
-          path.join(workdir, 'consumer.ts'),
-        )
+      const workdir = await createWorkdir()
+      await writeBundle(workdir, output)
+      await copyFile(
+        path.join(dir, 'consumer.ts'),
+        path.join(workdir, 'consumer.ts'),
+      )
 
-        expect(diagnostics(path.join(workdir, 'consumer.ts'))).toEqual([])
-      },
-    )
+      expect(diagnostics(path.join(workdir, 'consumer.ts'))).toEqual([])
+    })
   }
 })
 
 describe('a namespace re-export of an external package', () => {
   for (const name of ['star', 'import-reexport', 'barrel']) {
-    test(
-      name,
-      async () => {
-        const dir = path.join(root, 'external-package', name)
+    test(name, async () => {
+      const dir = path.join(root, 'external-package', name)
 
-        const sourceWorkdir = await createWorkdir()
-        const sources = (await readdir(dir)).filter((file) =>
-          file.endsWith('.ts'),
-        )
-        await Promise.all(
-          sources.map((file) =>
-            copyFile(path.join(dir, file), path.join(sourceWorkdir, file)),
-          ),
-        )
-        await writeExternalPackage(sourceWorkdir)
-        expect(diagnostics(path.join(sourceWorkdir, 'consumer.ts'))).toEqual([])
+      const sourceWorkdir = await createWorkdir()
+      const sources = (await readdir(dir)).filter((file) =>
+        file.endsWith('.ts'),
+      )
+      await Promise.all(
+        sources.map((file) =>
+          copyFile(path.join(dir, file), path.join(sourceWorkdir, file)),
+        ),
+      )
+      await writeExternalPackage(sourceWorkdir)
+      expect(diagnostics(path.join(sourceWorkdir, 'consumer.ts'))).toEqual([])
 
-        const { output } = await build({
-          input: ['entry.ts'],
-          cwd: dir,
-          external: [externalPackage],
-          plugins: [dts({ dtsOnly: true, cwd: dir })],
-          write: false,
-        })
+      const { output } = await build({
+        input: ['entry.ts'],
+        cwd: dir,
+        external: [externalPackage],
+        plugins: [dts({ dtsOnly: true, cwd: dir })],
+        write: false,
+      })
 
-        expect(bundleOf(output)).toMatchSnapshot()
+      expect(bundleOf(output)).toMatchSnapshot()
 
-        const workdir = await createWorkdir()
-        await writeBundle(workdir, output)
-        await copyFile(
-          path.join(dir, 'consumer.ts'),
-          path.join(workdir, 'consumer.ts'),
-        )
-        await writeExternalPackage(workdir)
+      const workdir = await createWorkdir()
+      await writeBundle(workdir, output)
+      await copyFile(
+        path.join(dir, 'consumer.ts'),
+        path.join(workdir, 'consumer.ts'),
+      )
+      await writeExternalPackage(workdir)
 
-        expect(diagnostics(path.join(workdir, 'consumer.ts'))).toEqual([])
-      },
-    )
+      expect(diagnostics(path.join(workdir, 'consumer.ts'))).toEqual([])
+    })
   }
 })
