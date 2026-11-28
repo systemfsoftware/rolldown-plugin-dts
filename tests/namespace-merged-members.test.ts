@@ -86,8 +86,6 @@ async function writeBundle(
   )
 }
 
-const testTimeout = 120_000
-
 const cases = (await readdir(root, { withFileTypes: true })).filter((entry) =>
   entry.isDirectory(),
 )
@@ -125,7 +123,6 @@ describe('namespace re-exports keep every meaning of a merged member', () => {
 
         expect(diagnostics(path.join(workdir, 'consumer.ts'))).toEqual([])
       },
-      testTimeout,
     )
   }
 })
@@ -169,7 +166,6 @@ describe('a namespace re-export of an external package', () => {
 
         expect(diagnostics(path.join(workdir, 'consumer.ts'))).toEqual([])
       },
-      testTimeout,
     )
   }
 })
