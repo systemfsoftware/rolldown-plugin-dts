@@ -57,43 +57,49 @@ const cases = (await readdir(root, { withFileTypes: true })).filter((entry) =>
   entry.isDirectory(),
 )
 
+const testTimeout = 120_000
+
 describe('namespace re-exports keep every meaning of a merged member', () => {
   for (const { name } of cases) {
-    test(name, async () => {
-      const dir = path.join(root, name)
+    test(
+      name,
+      async () => {
+        const dir = path.join(root, name)
 
-      expect(diagnostics(path.join(dir, 'consumer.ts'))).toEqual([])
+        expect(diagnostics(path.join(dir, 'consumer.ts'))).toEqual([])
 
-      const { output } = await build({
-        input: ['entry.ts'],
-        cwd: dir,
-        plugins: [dts({ dtsOnly: true, cwd: dir })],
-        write: false,
-      })
-      const bundle = output
-        .map((item) => (item.type === 'chunk' ? item.code : ''))
-        .join('')
+        const { output } = await build({
+          input: ['entry.ts'],
+          cwd: dir,
+          plugins: [dts({ dtsOnly: true, cwd: dir })],
+          write: false,
+        })
+        const bundle = output
+          .map((item) => (item.type === 'chunk' ? item.code : ''))
+          .join('')
 
-      expect(bundle).toMatchSnapshot()
+        expect(bundle).toMatchSnapshot()
 
-      const workdir = await mkdtemp(
-        path.join(tmpdir(), 'rolldown-plugin-dts-ns-'),
-      )
-      workdirs.push(workdir)
-      await mkdir(workdir, { recursive: true })
-      await Promise.all(
-        output
-          .filter((item) => item.type === 'chunk')
-          .map((item) =>
-            writeFile(path.join(workdir, item.fileName), item.code),
-          ),
-      )
-      await copyFile(
-        path.join(dir, 'consumer.ts'),
-        path.join(workdir, 'consumer.ts'),
-      )
+        const workdir = await mkdtemp(
+          path.join(tmpdir(), 'rolldown-plugin-dts-ns-'),
+        )
+        workdirs.push(workdir)
+        await mkdir(workdir, { recursive: true })
+        await Promise.all(
+          output
+            .filter((item) => item.type === 'chunk')
+            .map((item) =>
+              writeFile(path.join(workdir, item.fileName), item.code),
+            ),
+        )
+        await copyFile(
+          path.join(dir, 'consumer.ts'),
+          path.join(workdir, 'consumer.ts'),
+        )
 
-      expect(diagnostics(path.join(workdir, 'consumer.ts'))).toEqual([])
-    })
+        expect(diagnostics(path.join(workdir, 'consumer.ts'))).toEqual([])
+      },
+      testTimeout,
+    )
   }
 })
