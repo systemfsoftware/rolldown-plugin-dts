@@ -1,5 +1,20 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`a namespace re-export of an external package > barrel 1`] = `
+"import * as import_ext_pkg from "ext-pkg";
+export { import_ext_pkg as Ns };"
+`;
+
+exports[`a namespace re-export of an external package > import-reexport 1`] = `
+"import * as Ext from "ext-pkg";
+export { Ext };"
+`;
+
+exports[`a namespace re-export of an external package > star 1`] = `
+"import * as Ext from "ext-pkg";
+export { Ext };"
+`;
+
 exports[`namespace re-exports keep every meaning of a merged member > class-namespace 1`] = `
 "declare namespace ns_d_exports {
   export { Widget };
@@ -14,6 +29,27 @@ declare namespace Widget {
   }
 }
 export { ns_d_exports as Widget };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > collision 1`] = `
+"declare namespace merged_d_exports {
+  export { Workflow$2 as Workflow };
+}
+interface Workflow$2 {
+  run(): void;
+}
+declare function Workflow$2(steps: number): Workflow$2;
+declare namespace type_only_d_exports {
+  export { Workflow$1 as Workflow };
+}
+interface Workflow$1 {
+  tagged: true;
+}
+declare namespace value_only_d_exports {
+  export { Workflow };
+}
+declare const Workflow: number;
+export { merged_d_exports as Merged, type_only_d_exports as TypeOnly, value_only_d_exports as ValueOnly };"
 `;
 
 exports[`namespace re-exports keep every meaning of a merged member > empty-namespace 1`] = `
