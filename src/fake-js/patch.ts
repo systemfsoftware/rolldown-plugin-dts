@@ -105,45 +105,60 @@ function normalizeTypeOnlyExport(node: t.ExportNamedDeclaration): void {
   }
 }
 
-/**
- * Handle `__exportAll` call
- */
 export function patchTsNamespace(
   nodes: t.ProgramStatement[],
 ): t.ProgramStatement[] {
-  const removed = new Set<t.Node>()
-
   for (const [i, node] of nodes.entries()) {
     const result = getExportAllNamespace(node)
     if (!result) continue
 
-    const [binding, exports] = result
-    if (!exports.properties.length) continue
+    const [binding, exports, hasExternalStar] = result
+    const specifiers = exports.properties
+      .filter((property) => property.type === 'Property')
+      .map((property) => {
+        const local = (property.value as t.ArrowFunctionExpression)
+          .body as t.Identifier
+        const exported = property.key as t.Identifier
+        return b.ExportSpecifier({ local, exported })
+      })
 
-    const namespaceExport = b.ExportNamedDeclaration({
-      specifiers: exports.properties
-        .filter((property) => property.type === 'Property')
-        .map((property) => {
-          const local = (property.value as t.ArrowFunctionExpression)
-            .body as t.Identifier
-          const exported = property.key as t.Identifier
-          return b.ExportSpecifier({ local, exported })
-        }),
-    })
+    if (!specifiers.length) {
+      if (hasExternalStar) continue
+
+      const declaration = b.VariableDeclaration({
+        kind: 'const',
+        declarations: [
+          b.VariableDeclarator({
+            id: {
+              ...binding,
+              typeAnnotation: b.TSTypeAnnotation({
+                typeAnnotation: b.TSTypeLiteral({ members: [] }),
+              }),
+            },
+          }),
+        ],
+      })
+      declaration.declare = true
+      nodes[i] = declaration
+      continue
+    }
+
     nodes[i] = b.TSModuleDeclaration({
       id: binding,
-      body: b.TSModuleBlock({ body: [namespaceExport] }),
+      body: b.TSModuleBlock({
+        body: [b.ExportNamedDeclaration({ specifiers })],
+      }),
       kind: 'namespace',
       declare: true,
     })
   }
 
-  return nodes.filter((node) => !removed.has(node))
+  return nodes
 }
 
 function getExportAllNamespace(
   node: t.ProgramStatement,
-): false | [t.Identifier, t.ObjectExpression] {
+): false | [t.Identifier, t.ObjectExpression, boolean] {
   if (
     node.type !== 'VariableDeclaration' ||
     node.declarations.length !== 1 ||
@@ -161,7 +176,11 @@ function getExportAllNamespace(
   const source = node.declarations[0].id
 
   const exports = node.declarations[0].init.arguments[0]
-  return [source, exports] as const
+  return [
+    source,
+    exports,
+    node.declarations[0].init.arguments.length > 1,
+  ] as const
 }
 
 /**
