@@ -8,7 +8,7 @@ trustPolicyExclude:
 shellEmulator: true
 
 packages:
-  - './'
+  - ./
 
 overrides:
   '@volar/language-core': 'catalog:'
