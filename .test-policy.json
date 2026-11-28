@@ -1,0 +1,7 @@
+{
+  "propertyTestModules": [],
+  "integrationModules": [],
+  "integrationPath": "(\\.integration\\.(test|spec)\\.tsx?$)|((^|/)(integration|e2e)/)",
+  "citations": {},
+  "exclude": []
+}
