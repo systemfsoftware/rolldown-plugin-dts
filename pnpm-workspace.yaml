@@ -7,9 +7,6 @@ trustPolicyExclude:
   - tsrs
 shellEmulator: true
 
-packages:
-  - ./
-
 overrides:
   '@volar/language-core': 'catalog:'
   '@volar/typescript': 'catalog:'
