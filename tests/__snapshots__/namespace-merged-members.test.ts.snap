@@ -1,0 +1,149 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a namespace re-export of an external package > barrel 1`] = `
+"import * as import_ext_pkg from "ext-pkg";
+export { import_ext_pkg as Ns };"
+`;
+
+exports[`a namespace re-export of an external package > import-reexport 1`] = `
+"import * as Ext from "ext-pkg";
+export { Ext };"
+`;
+
+exports[`a namespace re-export of an external package > star 1`] = `
+"import * as Ext from "ext-pkg";
+export { Ext };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > class-namespace 1`] = `
+"declare namespace ns_d_exports {
+  export { Widget };
+}
+declare class Widget {
+  readonly a: number;
+}
+declare namespace Widget {
+  const marker: unique symbol;
+  namespace Nested {
+    const flag: boolean;
+  }
+}
+export { ns_d_exports as Widget };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > collision 1`] = `
+"declare namespace merged_d_exports {
+  export { Workflow$2 as Workflow };
+}
+interface Workflow$2 {
+  run(): void;
+}
+declare function Workflow$2(steps: number): Workflow$2;
+declare namespace type_only_d_exports {
+  export { Workflow$1 as Workflow };
+}
+interface Workflow$1 {
+  tagged: true;
+}
+declare namespace value_only_d_exports {
+  export { Workflow };
+}
+declare const Workflow: number;
+export { merged_d_exports as Merged, type_only_d_exports as TypeOnly, value_only_d_exports as ValueOnly };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > empty-namespace 1`] = `
+"declare const members_d_exports: {};
+export { members_d_exports as Ns };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > enum-namespace 1`] = `
+"declare namespace ns_d_exports {
+  export { Mode };
+}
+declare enum Mode {
+  A = "a",
+  B = "b"
+}
+declare namespace Mode {
+  const Default: Mode;
+  function parse(input: string): Mode;
+  namespace Extra {
+    const enabled: boolean;
+  }
+}
+export { ns_d_exports as Mode };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > import-namespace 1`] = `
+"declare namespace ns_d_exports {
+  export { Config };
+}
+interface Config {
+  value: string;
+}
+declare function Config(input: string): Config;
+export declare const version = "1.0.0";
+export { ns_d_exports as Ns };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > interface-function 1`] = `
+"declare namespace ns_d_exports {
+  export { Workflow };
+}
+interface Workflow<A = string, B = number> {
+  run(input: A, count?: B): void;
+}
+declare function Workflow(steps: number): Workflow;
+declare function Workflow<A>(steps: number, input: A): Workflow<A>;
+declare function Workflow(steps: number, ...rest: string[]): Workflow;
+export { ns_d_exports as Workflow };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > plain 1`] = `
+"interface Shape {
+  readonly sides: number;
+}
+export declare function area(shape: Shape): number;
+export type { Shape };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > star-barrel 1`] = `
+"interface Config {
+  inner: true;
+}
+declare function Config(value: string): Config;
+declare namespace barrel_d_exports {
+  export { Config };
+}
+export { barrel_d_exports as Ns };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > two-configs 1`] = `
+"declare namespace first_d_exports {
+  export { Config$1 as Config };
+}
+interface Config$1 {
+  first: true;
+}
+declare function Config$1(value: string): Config$1;
+declare namespace second_d_exports {
+  export { Config };
+}
+interface Config {
+  second: true;
+}
+declare function Config(value: number): Config;
+export { first_d_exports as First, second_d_exports as Second };"
+`;
+
+exports[`namespace re-exports keep every meaning of a merged member > type-const 1`] = `
+"declare namespace ns_d_exports {
+  export { Id };
+}
+interface Id {
+  readonly value: string;
+}
+declare const Id: (input: string) => number;
+export { ns_d_exports as Id };"
+`;

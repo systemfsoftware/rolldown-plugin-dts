@@ -523,6 +523,7 @@ export function createFakeJsPlugin({
       }
 
       if (node.type !== 'VariableDeclaration') return node
+      if (node.declare) return node
 
       if (!isRuntimeBindingVariableDeclaration(node)) {
         return null

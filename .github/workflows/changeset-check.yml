@@ -1,0 +1,13 @@
+name: Changeset Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check:
+    uses: systemfsoftware/pnpm-release-management/.github/workflows/changeset-check.yml@d43dfa07804027951775b9ea9d7aa50fe5b77a96

@@ -1,0 +1,14 @@
+{
+  // Read by systemfsoftware/pnpm-release-management's release tools, which the
+  // reusable workflow in .github/workflows/release.yml runs. Each change lands
+  // with an intent in .changeset/, the release pull request consumes it, and a
+  // released version is a git tag, a GitHub Release and an npm publish.
+  "base": "main",
+  "branch": "changeset-release/main",
+  "versioning": {
+    "strategy": "changesets",
+  },
+  // No root Turbo config in this repository, so the member directory decides
+  // which package a change belongs to: the workspace's only member is the root.
+  "gate": { "strategy": "paths" },
+}

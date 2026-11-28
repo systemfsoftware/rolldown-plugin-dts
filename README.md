@@ -1,4 +1,4 @@
-# rolldown-plugin-dts
+# @systemfsoftware/rolldown-plugin-dts
 
 [![npm version][npm-version-src]][npm-version-href]
 [![npm downloads][npm-downloads-src]][npm-downloads-href]
@@ -6,13 +6,15 @@
 
 A Rolldown plugin that generates and bundles TypeScript declaration files.
 
+This is the `@systemfsoftware` fork of [`rolldown-plugin-dts`](https://github.com/sxzz/rolldown-plugin-dts), level with upstream 0.30.2.
+
 ## Install
 
 Requires Rolldown 1.2.0 or later and Node.js
 `^22.18.0 || ^24.11.0 || >=26.0.0`.
 
 ```bash
-npm i -D rolldown-plugin-dts
+npm i -D @systemfsoftware/rolldown-plugin-dts
 ```
 
 Install the compiler required by your generator:
@@ -30,7 +32,7 @@ Oxc is provided by Rolldown and needs no additional dependency.
 ```ts
 // rolldown.config.ts
 import { defineConfig } from 'rolldown'
-import { dts } from 'rolldown-plugin-dts'
+import { dts } from '@systemfsoftware/rolldown-plugin-dts'
 
 export default defineConfig({
   input: 'src/index.ts',
@@ -155,7 +157,7 @@ To invalidate a file in the shared compiler cache:
 import {
   globalContext,
   invalidateContextFile,
-} from 'rolldown-plugin-dts/tsc-context'
+} from '@systemfsoftware/rolldown-plugin-dts/tsc-context'
 
 invalidateContextFile(globalContext, 'src/foo.ts')
 ```
@@ -310,9 +312,9 @@ permission.
 
 <!-- Badges -->
 
-[npm-version-src]: https://img.shields.io/npm/v/rolldown-plugin-dts.svg
-[npm-version-href]: https://npmjs.com/package/rolldown-plugin-dts
-[npm-downloads-src]: https://img.shields.io/npm/dm/rolldown-plugin-dts
-[npm-downloads-href]: https://www.npmcharts.com/compare/rolldown-plugin-dts?interval=30
-[unit-test-src]: https://github.com/sxzz/rolldown-plugin-dts/actions/workflows/unit-test.yml/badge.svg
-[unit-test-href]: https://github.com/sxzz/rolldown-plugin-dts/actions/workflows/unit-test.yml
+[npm-version-src]: https://img.shields.io/npm/v/@systemfsoftware/rolldown-plugin-dts.svg
+[npm-version-href]: https://npmjs.com/package/@systemfsoftware/rolldown-plugin-dts
+[npm-downloads-src]: https://img.shields.io/npm/dm/@systemfsoftware/rolldown-plugin-dts
+[npm-downloads-href]: https://www.npmcharts.com/compare/@systemfsoftware/rolldown-plugin-dts?interval=30
+[unit-test-src]: https://github.com/systemfsoftware/rolldown-plugin-dts/actions/workflows/unit-test.yml/badge.svg
+[unit-test-href]: https://github.com/systemfsoftware/rolldown-plugin-dts/actions/workflows/unit-test.yml
