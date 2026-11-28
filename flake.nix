@@ -9,7 +9,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     pnpm-release-management = {
-      url = "github:systemfsoftware/pnpm-release-management/ebebdfebf30205b508840ea55801d55283af7648";
+      url = "github:systemfsoftware/pnpm-release-management/d43dfa07804027951775b9ea9d7aa50fe5b77a96";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
