@@ -194,17 +194,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795909828,
-        "narHash": "sha256-cWj0ZybY61xIXvXuiak4erbqghZeA7gvzXvblzQSm1c=",
+        "lastModified": 1795911157,
+        "narHash": "sha256-n9I2yc7MzqJWCVTzlVSkKwtGkB6QsmO2VSc4M5ADM38=",
         "owner": "systemfsoftware",
         "repo": "pnpm-release-management",
-        "rev": "d43dfa07804027951775b9ea9d7aa50fe5b77a96",
+        "rev": "50160561ed13cabf2048bd4b693c36004c23c90e",
         "type": "github"
       },
       "original": {
         "owner": "systemfsoftware",
         "repo": "pnpm-release-management",
-        "rev": "d43dfa07804027951775b9ea9d7aa50fe5b77a96",
+        "rev": "50160561ed13cabf2048bd4b693c36004c23c90e",
         "type": "github"
       }
     },

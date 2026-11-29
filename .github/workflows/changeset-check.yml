@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   check:
-    uses: systemfsoftware/pnpm-release-management/.github/workflows/changeset-check.yml@d43dfa07804027951775b9ea9d7aa50fe5b77a96
+    uses: systemfsoftware/pnpm-release-management/.github/workflows/changeset-check.yml@50160561ed13cabf2048bd4b693c36004c23c90e
