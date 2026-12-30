@@ -1,6 +1,4 @@
----
-"@systemfsoftware/rolldown-plugin-dts": minor
----
+# @systemfsoftware/rolldown-plugin-dts@0.31.0
 
 Sync with upstream 0.31.3.
 
