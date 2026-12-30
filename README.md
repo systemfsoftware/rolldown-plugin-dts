@@ -6,7 +6,7 @@
 
 A Rolldown plugin that generates and bundles TypeScript declaration files.
 
-This is the `@systemfsoftware` fork of [`rolldown-plugin-dts`](https://github.com/sxzz/rolldown-plugin-dts), level with upstream 0.30.2.
+This is the `@systemfsoftware` fork of [`rolldown-plugin-dts`](https://github.com/sxzz/rolldown-plugin-dts), level with upstream 0.31.3.
 
 ## Install
 
@@ -31,8 +31,8 @@ Oxc is provided by Rolldown and needs no additional dependency.
 
 ```ts
 // rolldown.config.ts
-import { defineConfig } from 'rolldown'
 import { dts } from '@systemfsoftware/rolldown-plugin-dts'
+import { defineConfig } from 'rolldown'
 
 export default defineConfig({
   input: 'src/index.ts',
